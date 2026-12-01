@@ -19,6 +19,22 @@ function isDuringHour(booking, day, hour) {
   return booking.day === day && booking.start <= hour && hour < booking.end;
 }
 
+// Do two bookings overlap in time AND want the same part of the field?
+// "Whole field" clashes with both halves (the track is separate).
+function clashes(a, b) {
+  const sameTime = a.day === b.day && a.start < b.end && b.start < a.end;
+  const onGrass = (z) => z !== "Track";
+  const sameSpace =
+    a.zone === b.zone ||
+    ((a.zone === "Whole field" || b.zone === "Whole field") && onGrass(a.zone) && onGrass(b.zone));
+  return a !== b && sameTime && sameSpace;
+}
+
+// Is this booking double-booked with anyone else on the schedule?
+function isDoubleBooked(booking) {
+  return BOOKINGS.some((other) => clashes(booking, other));
+}
+
 function renderFilters() {
   const activities = ["all", ...new Set(BOOKINGS.map((b) => b.activity))];
   const bar = document.getElementById("filters");
@@ -52,9 +68,9 @@ function renderSchedule() {
       const here = visible.filter((b) => isDuringHour(b, day, hour));
       const chips = here
         .map(
-          (b) => `<div class="booking ${b.activity}">
+          (b) => `<div class="booking ${b.activity} ${isDoubleBooked(b) ? "conflict" : ""}">
                     <strong>${b.group}</strong>
-                    <span>${b.zone}</span>
+                    <span>${b.zone}${isDoubleBooked(b) ? " · ⚠️ Double-booked" : ""}</span>
                   </div>`
         )
         .join("");
