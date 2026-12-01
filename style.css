@@ -92,6 +92,25 @@ th.time  { width: 5rem; white-space: nowrap; }
 .booking.track    { border-color: #e53935; }
 .booking.frisbee  { border-color: #00acc1; }
 
+/* Double-bookings show up in red */
+.booking.conflict {
+  background: #fdecea;
+  border-left-color: #d32f2f;
+}
+
+.booking.conflict span { color: #b71c1c; font-weight: 600; }
+
+.legend { margin: 0 0 1rem; font-size: 0.9rem; }
+.legend .swatch {
+  display: inline-block;
+  width: 0.9rem;
+  height: 0.9rem;
+  background: #fdecea;
+  border-left: 4px solid #d32f2f;
+  vertical-align: middle;
+  margin-right: 0.3rem;
+}
+
 footer {
   padding: 1rem 2rem 2rem;
   color: #52606d;
