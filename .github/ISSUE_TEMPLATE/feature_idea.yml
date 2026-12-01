@@ -1,0 +1,37 @@
+name: 💡 Feature idea
+description: Suggest something new FieldBook should do
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve?
+      description: Who is affected, and what goes wrong for them today?
+      placeholder: Coaches don't notice when two groups booked the same zone...
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What's your idea?
+      placeholder: Show double-bookings in red...
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: How will we know it's done?
+      description: List what should be true when this is finished.
+      placeholder: |
+        - Overlapping bookings in the same zone are highlighted
+        - A legend explains what red means
+  - type: dropdown
+    id: devices
+    attributes:
+      label: Which screens does this affect?
+      multiple: true
+      options:
+        - Desktop
+        - Tablet
+        - Phone

@@ -1,0 +1,16 @@
+# Files Git should never track
+
+# Operating system junk
+.DS_Store
+Thumbs.db
+
+# Editor settings
+.vscode/
+.idea/
+
+# Secrets: never commit passwords or API keys!
+.env
+
+# Dependencies and logs (if we add a build step later)
+node_modules/
+*.log

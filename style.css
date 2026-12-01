@@ -1,0 +1,99 @@
+/* style.css — how FieldBook looks. */
+
+:root {
+  --turf: #2e7d32;
+  --chalk: #ffffff;
+  --ink: #1f2933;
+  --line: #d9e2ec;
+  --open: #9aa5b1;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--ink);
+  background: #f5f7fa;
+}
+
+header {
+  background: var(--turf);
+  color: var(--chalk);
+  padding: 1.5rem 2rem;
+}
+
+header h1 { margin: 0 0 0.25rem; }
+header p  { margin: 0; opacity: 0.9; }
+
+main { padding: 1.5rem 2rem; }
+
+/* Filter buttons */
+#filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.filter {
+  border: 1px solid var(--turf);
+  background: var(--chalk);
+  color: var(--turf);
+  border-radius: 999px;
+  padding: 0.35rem 0.9rem;
+  font-size: 0.95rem;
+  text-transform: capitalize;
+  cursor: pointer;
+}
+
+.filter.active {
+  background: var(--turf);
+  color: var(--chalk);
+}
+
+/* The weekly schedule table */
+.table-wrap { overflow-x: auto; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--chalk);
+}
+
+th, td {
+  border: 1px solid var(--line);
+  padding: 0.5rem;
+  vertical-align: top;
+  text-align: left;
+}
+
+thead th { background: #e3f2e5; }
+th.time  { width: 5rem; white-space: nowrap; }
+
+.open { color: var(--open); font-style: italic; }
+
+/* One "chip" per booking, colored by activity */
+.booking {
+  border-left: 5px solid var(--open);
+  background: #f0f4f8;
+  border-radius: 4px;
+  padding: 0.3rem 0.5rem;
+  margin-bottom: 0.35rem;
+  font-size: 0.9rem;
+}
+
+.booking span { display: block; font-size: 0.8rem; opacity: 0.8; }
+
+.booking.football { border-color: #8d6e63; }
+.booking.soccer   { border-color: #1e88e5; }
+.booking.lacrosse { border-color: #8e24aa; }
+.booking.band     { border-color: #fb8c00; }
+.booking.track    { border-color: #e53935; }
+.booking.frisbee  { border-color: #00acc1; }
+
+footer {
+  padding: 1rem 2rem 2rem;
+  color: #52606d;
+  font-size: 0.9rem;
+}
