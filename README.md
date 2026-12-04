@@ -2,7 +2,7 @@
 
 **Who's on the field this week?** FieldBook is a shared schedule for the school field. Coaches, club leaders, and band directors can see who has the field and when, so two groups don't show up for the same spot at the same time.
 
-> This repo is a **template**. Click **Use this template → Create a new repository** to start your own copy, then fill in the sections marked ✏️.
+👉 [access the live application](https://nicolejaneway.github.io/fieldbook-web/) 👈
 
 ## The problem
 
@@ -10,7 +10,7 @@ Football, soccer, lacrosse, band, and track all share one field. Today, bookings
 
 ## Who it's for
 
-- **Client:** ✏️ *(e.g., the athletic director)*
+- **Client:** the athletic director
 - **Users:** coaches, club sponsors, band directors, and team captains
 
 ## MVP features
@@ -23,10 +23,10 @@ Football, soccer, lacrosse, band, and track all share one field. Today, bookings
 
 | Role | Name |
 |---|---|
-| Project lead | ✏️ |
-| Developer | ✏️ |
-| Designer | ✏️ |
-| Reviewer | ✏️ |
+| Project lead | JimmyBob |
+| Developer | Alice |
+| Designer | BobbyJim |
+| Reviewer | Karen |
 
 ## See it live
 
